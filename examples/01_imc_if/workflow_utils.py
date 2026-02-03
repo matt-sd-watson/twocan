@@ -76,10 +76,10 @@ def registration_trial(trial, images, if_scale, registration_channels, correlati
 
     # Check for invalid preprocessing results
     if (IF_processed).all() or (~IF_processed).all(): 
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
     if (IMC_processed).all() or (~IMC_processed).all(): 
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
     
     # Register images
@@ -88,15 +88,15 @@ def registration_trial(trial, images, if_scale, registration_channels, correlati
     try:
         reg.fit(IMC_processed, IF_processed)
     except cv2.error:
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
         
     # Check for invalid registration results
     if (reg.M_ is None) or (np.linalg.det(reg.M_[0:2,0:2]) == 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
     if np.allclose(reg.transform(IMC_reg), 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
         
     # Compute registration metrics

@@ -46,10 +46,10 @@ def registration_trial(
 
     # Check for invalid preprocessing results
     if (target_processed).all() or (~target_processed).all(): 
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return 
     if (source_processed).all() or (~source_processed).all(): 
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return 
     
     # Register images
@@ -57,15 +57,15 @@ def registration_trial(
     try:
         reg.fit(source_processed, target_processed)
     except cv2.error:
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return  
     
     # Check for invalid registration results
     if (reg.M_ is None) or (np.linalg.det(reg.M_[0:2,0:2]) == 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
     if np.allclose(reg.transform(source_reg), 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return
         
     # Compute registration metrics
@@ -82,10 +82,10 @@ def registration_trial(
 
     # Check for invalid registration results
     if (reg.M_ is None) or (np.linalg.det(reg.M_[0:2,0:2]) == 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return 
     if np.allclose(reg.transform(source_reg), 0):
-        [trial.set_user_attr(k, np.NaN) for k in df_na_list]
+        [trial.set_user_attr(k, np.nan) for k in df_na_list]
         return 
     
     def get_max_corr(stack, mask, n_channels):
